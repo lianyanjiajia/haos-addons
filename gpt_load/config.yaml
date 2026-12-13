@@ -1,0 +1,44 @@
+name: "GPT-Load"
+version: "2.0.0-rc.71.1"
+slug: "gpt_load"
+description: "多渠道多凭证 AI API 负载均衡与网关 (OpenAI / Anthropic / Gemini / 订阅账号, tbphp/gpt-load v2)"
+url: "https://github.com/tbphp/gpt-load"
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+ports:
+  3001/tcp: 20012
+  1455/tcp: 1455
+  54545/tcp: 54545
+  51121/tcp: 51121
+ports_description:
+  3001/tcp: "Web UI 与 API 主端口"
+  1455/tcp: "OAuth 回调端口 (1455)"
+  54545/tcp: "OAuth 回调端口 (54545)"
+  51121/tcp: "OAuth 回调端口 (51121)"
+webui: "http://[HOST]:[PORT:3001]"
+watchdog: "http://[HOST]:[PORT:3001]/health"
+options:
+  auth_key: ""
+  encryption_key: ""
+  http_proxy: ""
+  https_proxy: ""
+  no_proxy: "localhost,127.0.0.1"
+  timezone: "Asia/Tokyo"
+  log_level: "info"
+  log_format: "text"
+  extra_env: []
+schema:
+  auth_key: password?
+  encryption_key: password?
+  http_proxy: str?
+  https_proxy: str?
+  no_proxy: str?
+  timezone: str
+  log_level: list(debug|info|warn|error)
+  log_format: list(text|json)
+  extra_env:
+    - str

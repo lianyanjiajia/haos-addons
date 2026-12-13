@@ -1,0 +1,19 @@
+name: "Provider Watcher"
+description: "Re-installs the ytmusic_free provider into the media server after every container restart. Bundles provider 1.2.4 (from v1.2.4)."
+version: "2.0.0.20261128102027"
+slug: ma_provider_watcher
+init: false
+boot: auto
+docker_api: true
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+options:
+  auto_update: false
+  update_interval_hours: 24
+schema:
+  auto_update: bool
+  update_interval_hours: int(1,)

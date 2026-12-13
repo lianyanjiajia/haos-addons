@@ -1,0 +1,15 @@
+configuration:
+  auto_update:
+    name: Keep the ytmusic_free provider up to date
+    description: >-
+      Off by default. When enabled, periodically check GitHub for a newer
+      ytmusic_free provider and reinstall it (restarting the server) only
+      when the code actually changed. Note this downloads and runs branch-head
+      code inside the server unattended. This is NOT the add-on's own "Auto
+      update" control on the Info tab, which updates the watcher add-on itself;
+      this option updates the music provider inside the server.
+  update_interval_hours:
+    name: Check the provider for updates every (hours)
+    description: >-
+      How often to check GitHub for a newer provider, in hours. 24 = once a
+      day, 168 = weekly, 1 = hourly. Minimum 1 hour.

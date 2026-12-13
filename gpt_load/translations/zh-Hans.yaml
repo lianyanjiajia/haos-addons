@@ -1,0 +1,28 @@
+configuration:
+  auth_key:
+    name: 管理登录密钥 (AUTH_KEY)
+    description: 用于登录 Web 控制台的密钥。留空则在首次启动时自动生成并保存在 /data/gpt-load/auth.key。
+  encryption_key:
+    name: 凭证加密密钥 (ENCRYPTION_KEY)
+    description: 用于加密存储渠道密钥与凭证。留空则自动生成并保存在 /data/gpt-load/encryption.key（随 HA 备份一起保存）。
+  http_proxy:
+    name: HTTP 出站代理
+    description: 可选默认 HTTP 代理（例如 http://192.168.1.2:7890）。
+  https_proxy:
+    name: HTTPS 出站代理
+    description: 可选默认 HTTPS 代理（例如 http://192.168.1.2:7890）。
+  no_proxy:
+    name: 不走代理的地址 (NO_PROXY)
+    description: 逗号分隔的直连地址列表。
+  timezone:
+    name: 时区
+    description: 容器时区（例如 Asia/Tokyo、Asia/Shanghai）。
+  log_level:
+    name: 日志级别
+    description: 应用日志输出级别。
+  log_format:
+    name: 日志格式
+    description: 日志输出格式（text 或 json）。
+  extra_env:
+    name: 额外环境变量
+    description: 额外的 KEY=VALUE 环境变量（如 DATABASE_DSN=...、READ_TIMEOUT=120）。
